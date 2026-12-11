@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "liuk.timezone-clock",
+  "name": "OmaMeridian",
+  "version": "2.1.0",
+  "author": "liuk",
+  "license": "Apache-2.0",
+  "description": "Timezone clocks with an offline calendar, shared notes and holiday sources.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "OmaMeridian",
+    "category": "Time",
+    "allowMultiple": true,
+    "defaultSection": "centerEnd"
+  }
+}

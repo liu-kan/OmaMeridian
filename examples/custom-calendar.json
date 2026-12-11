@@ -1,0 +1,26 @@
+{
+  "id": "example-calendar",
+  "name": "示例历法",
+  "epoch": "2026-01-01",
+  "epochYear": 1,
+  "months": [
+    { "name": "一月", "days": 30 },
+    { "name": "二月", "days": 30 },
+    { "name": "三月", "days": 30 }
+  ],
+  "leap": {
+    "kind": "month",
+    "every": 3,
+    "offset": 0,
+    "afterMonth": 2,
+    "name": "闰二月",
+    "days": 15
+  },
+  "exceptions": {
+    "2": [
+      { "code": "M01", "name": "一月", "days": 30 },
+      { "code": "M02", "name": "二月", "days": 31 },
+      { "code": "M03", "name": "三月", "days": 30 }
+    ]
+  }
+}

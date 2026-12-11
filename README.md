@@ -1,24 +1,20 @@
 # OmaMeridian
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [GitHub](https://github.com/liu-kan/OmaMeridian)
 
 OmaMeridian is a multi-time-zone clock and calendar for the Omarchy bar. Each clock has its own display name, time format, and calendar settings. The month view, shared notes, and imported holiday calendars work offline.
 
-## Install and update
+## Install from GitHub
 
 You need Omarchy Shell and Node.js 26 or later with ICU, Temporal, and SQLite. The plugin runs its backend through `/usr/bin/node` and uses the system time zone database for daylight saving transitions.
 
-Run these commands from the project root to install the plugin and add the first clock to the center section of the bar.
+Run the Omarchy plugin installer and select `center` if it asks where to place the clock.
 
 ```sh
-omarchy plugin validate .
-mkdir -p ~/.config/omarchy/plugins/liuk.timezone-clock
-cp -r manifest.json *.qml Clock.js *.cjs i18n examples ~/.config/omarchy/plugins/liuk.timezone-clock/
-omarchy-shell shell rescanPlugins
-omarchy plugin enable liuk.timezone-clock --section center --index 1
+omarchy plugin add https://github.com/liu-kan/OmaMeridian.git --enable
 ```
 
-To update an existing installation, copy the plugin files again and run `omarchy restart shell` to load the new version.
+To update a GitHub installation, run `omarchy plugin update liuk.timezone-clock`. If the bar still shows an earlier version after an update, run `omarchy restart shell`.
 
 ## Configure the clock and calendar
 
@@ -83,7 +79,23 @@ The rule file requires a unique `id`, a Gregorian epoch date `epoch`, a starting
 | `leap` | Apply a leap rule when `year - offset` is divisible by `every`. Set `kind: "month"` to insert a leap month after `afterMonth`, or `kind: "day"` to add `days` to that month. |
 | `exceptions` | Define a complete month sequence for a given year. Leap month codes end in `L`, as in `M06L`. |
 
-## Verify
+## Development
+
+### Install from a local checkout
+
+Run these commands from the project root to install the source files and place the widget in the center section of the bar.
+
+```sh
+omarchy plugin validate .
+mkdir -p ~/.config/omarchy/plugins/liuk.timezone-clock
+cp -r LICENSE manifest.json *.qml Clock.js *.cjs i18n examples ~/.config/omarchy/plugins/liuk.timezone-clock/
+omarchy-shell shell rescanPlugins
+omarchy plugin enable liuk.timezone-clock --section center --index 1
+```
+
+To update a local installation, copy the files again and run `omarchy restart shell`.
+
+### Verify
 
 Run these commands from the project root to validate the plugin, run the automated tests, and preview the bar widget.
 
@@ -92,3 +104,7 @@ omarchy plugin validate .
 node --test tests/*.test.cjs
 omarchy agent look plugin .
 ```
+
+## License
+
+OmaMeridian is licensed under the [Apache License 2.0](LICENSE).

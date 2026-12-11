@@ -1,0 +1,28 @@
+# Local tools and environment
+.agents/
+.aws/
+.codex/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.user
+.DS_Store
+*~
+
+# Generated files
+node_modules/
+coverage/
+build/
+dist/
+.qmlcache/
+*.qmlc
+*.jsc
+*.log
+
+# Local calendar and test data
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
